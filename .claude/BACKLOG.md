@@ -752,3 +752,11 @@ para direcionar investimentos e ações corretivas na rede.
 **Critérios de aceite:**
 - [ ] É possível cadastrar metas (ex.: taxa de aprovação, inadimplência máxima) por unidade e período.
 - [ ] Painel mostra o progresso de cada unidade em relação às metas definidas, reutilizando os indicadores de `F2-E07-U01` e `F3-E01`.
+
+---
+
+## Para o futuro (a definir)
+
+Itens sem fase nem épico: precisam de uma decisão de produto antes de virar história.
+
+- **Identificar melhor abordagem para transferência de grades escolares entre professores.** Hoje, professor com horário vigente não pode ser inativado nem transferido de escola até ter os horários reatribuídos (`F1-E11`, decisão D2). Não está decidido que a solução seja uma tela exclusiva: avaliar outras formas antes de especificar. Avaliar junto se o aviso de bloqueio deve levar direto à grade do professor (adiado por enquanto).

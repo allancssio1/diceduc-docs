@@ -7,7 +7,7 @@
 | Épico | F1-E11 — CRUD administrativo |
 | Fase | F1 (MVP) |
 | Prioridade | Must |
-| Estimativa | G |
+| Estimativa | GG |
 | Bounded context(s) | `tenancy`, `people`, `iam` |
 | Depende de | F1-E0A, F1-E01, F1-E09 (papéis por escola, para `U05`/`U06`) |
 | Rastreabilidade | [`BACKLOG.md`](../../../BACKLOG.md) — buscar por `### F1-E11` |
@@ -36,15 +36,20 @@ Dar ao admin do grupo e à secretaria o ciclo completo (listar, buscar, editar, 
 
 - `F1-E0A`: `School`/`Group` já existem com `status` e branding; este épico só adiciona edição e inativação, sem mudar o isolamento por `groupId`.
 - `F1-E01`: `Student`, `Teacher` e `Staff` já têm cadastro. `Teacher` e `Staff` guardam um único `schoolId`, e `Staff.role` é texto livre.
-- `F1-E09`: o papel por escola (`UserRole` com `schoolId`) vem daí e **ainda não está implementado**. `U05` e `U06` dependem dele; `U01` a `U04` podem sair antes.
+- `F1-E09`: o papel por escola (`UserRole` com `schoolId`) vem daí e já está implementado; `U05` e `U06` não estão mais bloqueados.
 - Auditoria (`F1-E09-U02`): edição de dado pessoal, transferência e mudança de papel são ações sensíveis e entram na trilha.
 
-## Decisões em aberto / riscos
+## Decisões (resolvidas em 2026-10-24)
 
-- **Transferência:** mover o `schoolId` do registro existente ou passar a um vínculo N:N pessoa↔escola. Quem acumula papéis em duas escolas (promovido numa, despromovido na outra) aponta para o vínculo por escola.
-- **Histórico:** o que acontece com turmas e aulas atribuídas a um professor/funcionário ao transferi-lo (reatribuir, bloquear ou manter até o fim do ano letivo).
-- **Edição de CPF:** `@@unique([groupId, cpf])` vale para `Teacher` e `Staff`; definir se CPF é editável ou imutável.
+- **Transferência:** vínculo N:N pessoa↔escola (`PersonSchoolLink` com status); `Teacher`/`Staff` passam a ser group-level. Transferir apaga o vínculo de origem (histórico na auditoria) e o admin transfere sem estar logado na origem.
+- **Histórico:** turmas/aulas atribuídas bloqueiam inativação e transferência até serem reatribuídas (`409`); professor só recebe horário onde tem vínculo ativo.
+- **Inativação:** só muda o status; nenhum papel é removido (só a despromoção explícita da U06 tira papel).
+- **CPF/CNPJ:** validados por DV (CNPJ alfanumérico incluído), gravados sem máscara; CPF editável só por `PRINCIPAL`, `VICE_PRINCIPAL` (papel novo) ou `ADMIN`.
+- **Web:** telas, menus e ações limitados a papéis/permissões da sessão.
+- **Auditoria:** admin vê o próprio group inteiro; demais papéis (inclusive direção) só a escola da sessão; ação de admin aparece como "Admin do grupo"; filtro de módulo com rótulos em português.
 
-## Próximo passo
+Detalhes em [`spec-crud-administrativo.md`](spec-crud-administrativo.md).
 
-Quebrar este épico em specs dentro desta mesma pasta, usando [`_TEMPLATE-spec.md`](../_TEMPLATE-spec.md). Sugestão de fatias: tenancy (`U01`), pessoas (`U02`–`U04`) e papéis/transferência (`U05`–`U06`, depois de `F1-E09` implementado). Depois de criar a(s) spec(s), atualizar o status deste épico no [índice](../README.md).
+## Status
+
+Implementado conforme [`spec-crud-administrativo.md`](spec-crud-administrativo.md) (API em 4 fatias + web).
