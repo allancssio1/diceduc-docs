@@ -1,5 +1,7 @@
 # Design system — `diceduc-web`
 
+> **Substituído em parte (27/12/2026):** cor, fonte, raio e layout agora são os do Figma, em `diceduc-web/.claude/design.md`. Os valores violeta, Public Sans e Roboto abaixo são os que ainda estão no código, até a troca.
+
 > Complementa [arquitetura-frontend.md](arquitetura-frontend.md) (organização de código) com a camada visual: tokens, tipografia, tema, branding por tenant e o inventário de componentes. Leia os dois antes de implementar qualquer tela.
 >
 > **Nota de versão:** a API exata do Tailwind v4 e do Next 16.3 deve ser validada contra a documentação oficial no momento da implementação — este documento é fonte de verdade sobre tokens/decisões visuais, não sobre a API dos frameworks (mesmo caveat de `arquitetura-frontend.md`).

@@ -760,3 +760,70 @@ para direcionar investimentos e ações corretivas na rede.
 Itens sem fase nem épico: precisam de uma decisão de produto antes de virar história.
 
 - **Identificar melhor abordagem para transferência de grades escolares entre professores.** Hoje, professor com horário vigente não pode ser inativado nem transferido de escola até ter os horários reatribuídos (`F1-E11`, decisão D2). Não está decidido que a solução seja uma tela exclusiva: avaliar outras formas antes de especificar. Avaliar junto se o aviso de bloqueio deve levar direto à grade do professor (adiado por enquanto).
+
+### Pendências levantadas no redesenho das telas (26/12/2026)
+
+Encontradas ao comparar as telas novas com o código do `diceduc-api` e do `diceduc-web`. Itens marcados já foram corrigidos. Caminhos da API relativos a `diceduc-api/src`.
+
+#### Erros da API
+
+- [ ] **Situação final sempre sai "Pendente".** O cálculo usa notas e frequência provisórias (`infra/database/database.module.ts:113`). Afeta `F1-E02-U03`.
+- [x] **Rematrícula grava o ano letivo anterior**, não o da turma de destino (`domain/academic/application/useCases/renew-enrollment.ts:75`).
+- [ ] **Média pode passar de 10.** Duas avaliações do mesmo tipo no período somam o peso duas vezes (`domain/assessment/application/useCases/calculate-final-average.ts:89`).
+- [ ] **Refazer a chamada do dia apaga faltas já justificadas** (`domain/attendance/application/useCases/record-attendance.ts`: apaga os registros do dia e cria outros).
+- [ ] **Lançamento de notas não confere se o professor é da turma** (`infra/http/controllers/record-grades.controller.ts:33`).
+- [ ] **Administrador pode perder a permissão de Acessos** e trancar todo mundo para fora (`domain/iam/application/useCases/configure-role-permissions.ts:49`).
+- [ ] **Filtro "Até" da auditoria ignora o último dia**: a data chega sem hora e vale só a meia-noite (`infra/database/prisma/repositories/prisma-audit-logs-repository.ts:43`).
+- [ ] **Relatório de inadimplência desconta duas vezes**: o valor da parcela já está com desconto (`domain/reporting/application/useCases/generate-delinquency-report.ts:103`).
+- [ ] **Relatórios saem crus**: inadimplência em centavos, situações com código em inglês e datas no formato do sistema.
+- [ ] **Boletim e histórico em PDF mostram o ID do aluno** no lugar do nome (`infra/http/presenters/report-card-presenter.ts:34` e `transcript-presenter.ts:32`).
+- [ ] **Turma sem vagas e pendência financeira voltam com o mesmo código de erro** na rematrícula, e a tela não sabe qual mostrar.
+
+#### Regras a decidir
+
+- [ ] **Pagamento menor que a parcela.** Hoje qualquer valor quita a parcela inteira (`domain/finance/application/useCases/register-payment.ts:54`).
+- [ ] **Plano vinculado no meio do ano.** Hoje as parcelas começam no início do ano letivo e já nascem vencidas (`domain/finance/application/useCases/link-billing-plan-to-student.ts:93`).
+- [ ] **Arquivo do Censo Escolar.** O formato nunca foi conferido com o modelo do INEP, e escola sem código INEP passa sem aviso.
+- [ ] **Nota por conceito.** O site mostra o campo, mas a API não salva. As telas novas ficaram sem ele. Afeta `F1-E04-U01` e `F1-E04-U02`.
+
+#### Rotas novas que as telas precisam
+
+- [ ] **Vagas abertas por turma, para os gráficos do Início** (total de vagas e quantas estão abertas em cada turma do ano). Alunos, funcionários e professores por situação já dá para contar com `GET /students`, `/staff` e `/teachers`, mas só para quem tem acesso a Cadastros.
+- [ ] Listar anos letivos, séries, turmas (com vagas livres), disciplinas e salas. Hoje várias telas pedem o ID digitado.
+- [ ] Listar os alunos da turma com a chamada já registrada no dia.
+- [ ] Listar as avaliações da turma com as notas já lançadas.
+- [ ] Consultar regras de promoção e fórmulas de média já salvas.
+- [ ] Confirmar uma pré-matrícula.
+- [ ] Buscar responsável e aluno por nome ou CPF (vínculo na ficha e criação de acesso).
+- [ ] Médias do boletim em dados, para mostrar na tela. Hoje só existe o PDF.
+- [ ] Consultar os dados do grupo antes de editar.
+- [ ] Consultar e retirar perfil dado para todas as escolas.
+- [ ] Corrigir nome e e-mail de uma conta de acesso.
+- [ ] Desfazer pagamento, cancelar parcela, editar e excluir plano de mensalidade.
+
+#### Mudanças em rotas que já existem
+
+- [ ] Devolver nomes junto dos IDs: alunos abaixo do limite (com disciplina e o registro de cada falta), grade da turma e do professor, matrículas do aluno, situação financeira e auditoria.
+- [ ] Situação financeira: aceitar a escola inteira, sem exigir aluno, turma ou série, e ter páginas.
+- [ ] Contas de acesso: busca, páginas e filtro por escola. Hoje vem o grupo inteiro.
+- [ ] Auditoria: páginas.
+- [ ] Filhos do responsável: incluir a turma de cada um.
+
+#### A API já faz e o site não tem
+
+- [ ] Trocar o professor de uma aula e excluir uma aula da grade (telas desenhadas).
+- [ ] Mudar sala, dia ou horário de uma aula (sem tela desenhada). Afeta `F1-E05-U01`.
+- [ ] Histórico escolar em PDF (sem tela desenhada). Afeta `F1-E04-U04`.
+- [ ] Ajustar à mão a situação final do aluno (sem tela desenhada). Afeta `F1-E02-U03`.
+- [ ] Escolher se pendência financeira bloqueia a rematrícula (sem tela desenhada). Afeta `F1-E02-U02`.
+
+#### Textos e telas do site atual
+
+- [ ] "school" e "group" aparecem em textos em português: `app/page.tsx:5`, tela de Escolas, Perfis de acesso e formulários de perfil.
+- [ ] "Perfil" e "Papel" são usados para a mesma coisa. Padronizar em "Perfil".
+- [ ] A ficha do aluno mostra o papel do responsável em inglês, e a rematrícula mostra a situação da matrícula em inglês.
+- [ ] A página de privacidade manda o responsável baixar os dados "na ficha do aluno", mas o botão dele fica em Meus filhos.
+- [ ] O financeiro mostra o ID do aluno no lugar do nome.
+- [ ] Erro ao baixar relatório abre um texto técnico no navegador.
+- [ ] Faltam páginas próprias de erro, de carregamento e de endereço não encontrado.
+- [ ] O cabeçalho repete o nome da escola no computador (`shared/ui/PortalShell.tsx`). Nas telas novas ele só aparece no celular.
