@@ -12,27 +12,29 @@ Backlog detalhado derivado de [ROADMAP.md](ROADMAP.md), com base em [Funcionalid
 
 - Antes de cada etapa: montar o plano completo e esperar a aprovação.
 - Cada etapa inclui as [pendências](#pendências-levantadas-no-redesenho-das-telas-26122026) marcadas com o número dela. Da 4 em diante, o que falta na API é feito antes da tela.
+- Toda tela é conferida em 390, 768, 1024 e 1440 px de largura (regras em `design.md` §4, "Larguras de tela").
 - Ao concluir: marcar aqui a entrega e, na lista de pendências, o que foi corrigido.
 
 ### Etapa 0 — Dados de teste
 
 - [x] Dados de demonstração para o ambiente local (`pnpm db:seed` no `diceduc-api`).
-- [ ] Testar os dados criados em janeiro e no início de fevereiro (virada do ano letivo).
-- [ ] Testar o registro da chamada do dia com esses dados.
+- [x] Testar os dados criados em janeiro e no início de fevereiro (virada do ano letivo).
+- [x] Testar o registro da chamada do dia com esses dados.
 
 ### Etapa 1 — Base visual
 
-- [ ] Cores (claro e escuro), fonte IBM Plex Sans e raios do Figma.
-- [ ] Cor da escola só em botões e foco; o menu lateral fica sempre no azul do DICEDUC.
+- [x] Cores (claro e escuro), fonte IBM Plex Sans e raios do Figma.
+- [x] Cor da escola só em botões e foco; o menu lateral fica sempre no azul do DICEDUC.
 
 ### Etapa 2 — Componentes
 
-- [ ] Botão, campo, selo, aviso, avatar, abas, tabela, paginação, diálogo, menus e estados da página (`design.md` §5).
+- [x] Botão, campo, selo, aviso, avatar, abas, tabela, paginação, diálogo, menus e estados da página (`design.md` §5).
+- [x] Uso dos componentes nas telas que já existem, sem rolagem lateral da página de celular a computador.
 
 ### Etapa 3 — Estrutura e acesso
 
-- [ ] Menu lateral, cabeçalho e versão de celular.
-- [ ] Login, primeiro acesso e páginas de erro, de carregamento e de endereço não encontrado.
+- [x] Menu lateral, cabeçalho e versão de celular.
+- [x] Login, primeiro acesso e páginas de erro, de carregamento e de endereço não encontrado.
 
 ### Etapa 4 — Cadastros
 
@@ -879,7 +881,8 @@ Encontradas ao comparar as telas novas com o código do `diceduc-api` e do `dice
 - [ ] A página de privacidade manda o responsável baixar os dados "na ficha do aluno", mas o botão dele fica em Meus filhos. *(etapa 7)*
 - [ ] O financeiro mostra o ID do aluno no lugar do nome. *(etapa 6)*
 - [ ] Erro ao baixar relatório abre um texto técnico no navegador. *(etapa 6)*
-- [ ] Faltam páginas próprias de erro, de carregamento e de endereço não encontrado. *(etapa 3)*
-- [ ] O cabeçalho repete o nome da escola no computador (`shared/ui/PortalShell.tsx`). Nas telas novas ele só aparece no celular. *(etapa 3)*
+- [x] Faltam páginas próprias de erro, de carregamento e de endereço não encontrado. *(etapa 3)*
+- [x] O cabeçalho repete o nome da escola no computador (`shared/ui/PortalShell.tsx`). Nas telas novas ele só aparece no celular. *(etapa 3)*
 - [ ] Data de nascimento aparece um dia antes (01/01/2015 vira 31/12/2014), por causa do fuso horário. *(etapa 4)*
+- [x] **Todos os usuários dividem o mesmo limite de acessos.** A API aceita 100 requisições por minuto por IP (e bem menos no login), mas o site não repassa o IP de cada pessoa: para a API, todos chegam com o IP do servidor do site. Com várias pessoas usando ao mesmo tempo, as páginas passam a dar erro 429. Repassar o IP real em `X-Forwarded-For` ou contar por usuário. *(etapa 3)*
 - [ ] Frequência aparece sem arredondar (`95.65217391304348 %`). *(etapa 5)*
