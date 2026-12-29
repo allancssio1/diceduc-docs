@@ -6,6 +6,60 @@ Backlog detalhado derivado de [ROADMAP.md](ROADMAP.md), com base em [Funcionalid
 
 ---
 
+## Etapas em andamento
+
+**Esta é a lista a seguir, na ordem.** A próxima etapa é a primeira com item aberto. Todas têm como base o visual aprovado em `diceduc-web/.claude/design.md`.
+
+- Antes de cada etapa: montar o plano completo e esperar a aprovação.
+- Cada etapa inclui as [pendências](#pendências-levantadas-no-redesenho-das-telas-26122026) marcadas com o número dela. Da 4 em diante, o que falta na API é feito antes da tela.
+- Ao concluir: marcar aqui a entrega e, na lista de pendências, o que foi corrigido.
+
+### Etapa 0 — Dados de teste
+
+- [x] Dados de demonstração para o ambiente local (`pnpm db:seed` no `diceduc-api`).
+- [ ] Testar os dados criados em janeiro e no início de fevereiro (virada do ano letivo).
+- [ ] Testar o registro da chamada do dia com esses dados.
+
+### Etapa 1 — Base visual
+
+- [ ] Cores (claro e escuro), fonte IBM Plex Sans e raios do Figma.
+- [ ] Cor da escola só em botões e foco; o menu lateral fica sempre no azul do DICEDUC.
+
+### Etapa 2 — Componentes
+
+- [ ] Botão, campo, selo, aviso, avatar, abas, tabela, paginação, diálogo, menus e estados da página (`design.md` §5).
+
+### Etapa 3 — Estrutura e acesso
+
+- [ ] Menu lateral, cabeçalho e versão de celular.
+- [ ] Login, primeiro acesso e páginas de erro, de carregamento e de endereço não encontrado.
+
+### Etapa 4 — Cadastros
+
+- [ ] Alunos, professores, funcionários e estrutura (anos letivos, séries, turmas, disciplinas e salas).
+
+### Etapa 5 — Dia a dia
+
+- [ ] Horários.
+- [ ] Frequência.
+- [ ] Notas.
+- [ ] Área do professor.
+
+### Etapa 6 — Secretaria
+
+- [ ] Matrículas, rematrícula e boletim.
+- [ ] Financeiro. Decidir antes as regras em aberto de pagamento e de plano no meio do ano.
+- [ ] Relatórios e Censo.
+
+### Etapa 7 — Portais, administração e Início
+
+- [ ] Portal do responsável e portal do aluno.
+- [ ] Escolas, grupo, acessos, perfis e auditoria.
+- [ ] Minha conta e privacidade.
+- [ ] Início com gráficos.
+
+---
+
 ## Fase 1 — MVP (Nível 1: Indispensáveis)
 
 ### F1-E01 — Gestão de cadastros / SIS básico
@@ -763,67 +817,69 @@ Itens sem fase nem épico: precisam de uma decisão de produto antes de virar hi
 
 ### Pendências levantadas no redesenho das telas (26/12/2026)
 
-Encontradas ao comparar as telas novas com o código do `diceduc-api` e do `diceduc-web`. Itens marcados já foram corrigidos. Caminhos da API relativos a `diceduc-api/src`.
+Encontradas ao comparar as telas novas com o código do `diceduc-api` e do `diceduc-web`. Itens marcados já foram corrigidos. A etapa no fim de cada item diz quando ele será feito (ver [Etapas em andamento](#etapas-em-andamento)). Caminhos da API relativos a `diceduc-api/src`.
 
 #### Erros da API
 
-- [ ] **Situação final sempre sai "Pendente".** O cálculo usa notas e frequência provisórias (`infra/database/database.module.ts:113`). Afeta `F1-E02-U03`.
+- [ ] **Situação final sempre sai "Pendente".** O cálculo usa notas e frequência provisórias (`infra/database/database.module.ts:113`). Afeta `F1-E02-U03`. *(etapa 6)*
 - [x] **Rematrícula grava o ano letivo anterior**, não o da turma de destino (`domain/academic/application/useCases/renew-enrollment.ts:75`).
-- [ ] **Média pode passar de 10.** Duas avaliações do mesmo tipo no período somam o peso duas vezes (`domain/assessment/application/useCases/calculate-final-average.ts:89`).
-- [ ] **Refazer a chamada do dia apaga faltas já justificadas** (`domain/attendance/application/useCases/record-attendance.ts`: apaga os registros do dia e cria outros).
-- [ ] **Lançamento de notas não confere se o professor é da turma** (`infra/http/controllers/record-grades.controller.ts:33`).
-- [ ] **Administrador pode perder a permissão de Acessos** e trancar todo mundo para fora (`domain/iam/application/useCases/configure-role-permissions.ts:49`).
-- [ ] **Filtro "Até" da auditoria ignora o último dia**: a data chega sem hora e vale só a meia-noite (`infra/database/prisma/repositories/prisma-audit-logs-repository.ts:43`).
-- [ ] **Relatório de inadimplência desconta duas vezes**: o valor da parcela já está com desconto (`domain/reporting/application/useCases/generate-delinquency-report.ts:103`).
-- [ ] **Relatórios saem crus**: inadimplência em centavos, situações com código em inglês e datas no formato do sistema.
-- [ ] **Boletim e histórico em PDF mostram o ID do aluno** no lugar do nome (`infra/http/presenters/report-card-presenter.ts:34` e `transcript-presenter.ts:32`).
-- [ ] **Turma sem vagas e pendência financeira voltam com o mesmo código de erro** na rematrícula, e a tela não sabe qual mostrar.
+- [ ] **Média pode passar de 10.** Duas avaliações do mesmo tipo no período somam o peso duas vezes (`domain/assessment/application/useCases/calculate-final-average.ts:89`). *(etapa 5)*
+- [ ] **Refazer a chamada do dia apaga faltas já justificadas** (`domain/attendance/application/useCases/record-attendance.ts`: apaga os registros do dia e cria outros). *(etapa 5)*
+- [ ] **Lançamento de notas não confere se o professor é da turma** (`infra/http/controllers/record-grades.controller.ts:33`). *(etapa 5)*
+- [ ] **Administrador pode perder a permissão de Acessos** e trancar todo mundo para fora (`domain/iam/application/useCases/configure-role-permissions.ts:49`). *(etapa 7)*
+- [ ] **Filtro "Até" da auditoria ignora o último dia**: a data chega sem hora e vale só a meia-noite (`infra/database/prisma/repositories/prisma-audit-logs-repository.ts:43`). *(etapa 7)*
+- [ ] **Relatório de inadimplência desconta duas vezes**: o valor da parcela já está com desconto (`domain/reporting/application/useCases/generate-delinquency-report.ts:103`). *(etapa 6)*
+- [ ] **Relatórios saem crus**: inadimplência em centavos, situações com código em inglês e datas no formato do sistema. *(etapa 6)*
+- [ ] **Boletim e histórico em PDF mostram o ID do aluno** no lugar do nome (`infra/http/presenters/report-card-presenter.ts:34` e `transcript-presenter.ts:32`). *(etapa 6)*
+- [ ] **Turma sem vagas e pendência financeira voltam com o mesmo código de erro** na rematrícula, e a tela não sabe qual mostrar. *(etapa 6)*
 
 #### Regras a decidir
 
-- [ ] **Pagamento menor que a parcela.** Hoje qualquer valor quita a parcela inteira (`domain/finance/application/useCases/register-payment.ts:54`).
-- [ ] **Plano vinculado no meio do ano.** Hoje as parcelas começam no início do ano letivo e já nascem vencidas (`domain/finance/application/useCases/link-billing-plan-to-student.ts:93`).
-- [ ] **Arquivo do Censo Escolar.** O formato nunca foi conferido com o modelo do INEP, e escola sem código INEP passa sem aviso.
-- [ ] **Nota por conceito.** O site mostra o campo, mas a API não salva. As telas novas ficaram sem ele. Afeta `F1-E04-U01` e `F1-E04-U02`.
+- [ ] **Pagamento menor que a parcela.** Hoje qualquer valor quita a parcela inteira (`domain/finance/application/useCases/register-payment.ts:54`). *(etapa 6)*
+- [ ] **Plano vinculado no meio do ano.** Hoje as parcelas começam no início do ano letivo e já nascem vencidas (`domain/finance/application/useCases/link-billing-plan-to-student.ts:93`). *(etapa 6)*
+- [ ] **Arquivo do Censo Escolar.** O formato nunca foi conferido com o modelo do INEP, e escola sem código INEP passa sem aviso. *(etapa 6)*
+- [ ] **Nota por conceito.** O site mostra o campo, mas a API não salva. As telas novas ficaram sem ele. Afeta `F1-E04-U01` e `F1-E04-U02`. *(etapa 5)*
 
 #### Rotas novas que as telas precisam
 
-- [ ] **Vagas abertas por turma, para os gráficos do Início** (total de vagas e quantas estão abertas em cada turma do ano). Alunos, funcionários e professores por situação já dá para contar com `GET /students`, `/staff` e `/teachers`, mas só para quem tem acesso a Cadastros.
-- [ ] Listar anos letivos, séries, turmas (com vagas livres), disciplinas e salas. Hoje várias telas pedem o ID digitado.
-- [ ] Listar os alunos da turma com a chamada já registrada no dia.
-- [ ] Listar as avaliações da turma com as notas já lançadas.
-- [ ] Consultar regras de promoção e fórmulas de média já salvas.
-- [ ] Confirmar uma pré-matrícula.
-- [ ] Buscar responsável e aluno por nome ou CPF (vínculo na ficha e criação de acesso).
-- [ ] Médias do boletim em dados, para mostrar na tela. Hoje só existe o PDF.
-- [ ] Consultar os dados do grupo antes de editar.
-- [ ] Consultar e retirar perfil dado para todas as escolas.
-- [ ] Corrigir nome e e-mail de uma conta de acesso.
-- [ ] Desfazer pagamento, cancelar parcela, editar e excluir plano de mensalidade.
+- [ ] **Vagas abertas por turma, para os gráficos do Início** (total de vagas e quantas estão abertas em cada turma do ano). Alunos, funcionários e professores por situação já dá para contar com `GET /students`, `/staff` e `/teachers`, mas só para quem tem acesso a Cadastros. *(etapa 7)*
+- [ ] Listar anos letivos, séries, turmas (com vagas livres), disciplinas e salas. Hoje várias telas pedem o ID digitado. *(etapa 4)*
+- [ ] Listar os alunos da turma com a chamada já registrada no dia. *(etapa 5)*
+- [ ] Listar as avaliações da turma com as notas já lançadas. *(etapa 5)*
+- [ ] Consultar regras de promoção e fórmulas de média já salvas. *(etapas 5 e 6)*
+- [ ] Confirmar uma pré-matrícula. *(etapa 6)*
+- [ ] Buscar responsável e aluno por nome ou CPF (vínculo na ficha e criação de acesso). *(etapa 4)*
+- [ ] Médias do boletim em dados, para mostrar na tela. Hoje só existe o PDF. *(etapa 6)*
+- [ ] Consultar os dados do grupo antes de editar. *(etapa 7)*
+- [ ] Consultar e retirar perfil dado para todas as escolas. *(etapa 7)*
+- [ ] Corrigir nome e e-mail de uma conta de acesso. *(etapa 7)*
+- [ ] Desfazer pagamento, cancelar parcela, editar e excluir plano de mensalidade. *(etapa 6)*
 
 #### Mudanças em rotas que já existem
 
-- [ ] Devolver nomes junto dos IDs: alunos abaixo do limite (com disciplina e o registro de cada falta), grade da turma e do professor, matrículas do aluno, situação financeira e auditoria.
-- [ ] Situação financeira: aceitar a escola inteira, sem exigir aluno, turma ou série, e ter páginas.
-- [ ] Contas de acesso: busca, páginas e filtro por escola. Hoje vem o grupo inteiro.
-- [ ] Auditoria: páginas.
-- [ ] Filhos do responsável: incluir a turma de cada um.
+- [ ] Devolver nomes junto dos IDs: alunos abaixo do limite (com disciplina e o registro de cada falta), grade da turma e do professor, matrículas do aluno, situação financeira e auditoria. *(etapas 5, 6 e 7)*
+- [ ] Situação financeira: aceitar a escola inteira, sem exigir aluno, turma ou série, e ter páginas. *(etapa 6)*
+- [ ] Contas de acesso: busca, páginas e filtro por escola. Hoje vem o grupo inteiro. *(etapa 7)*
+- [ ] Auditoria: páginas. *(etapa 7)*
+- [ ] Filhos do responsável: incluir a turma de cada um. *(etapa 7)*
 
 #### A API já faz e o site não tem
 
-- [ ] Trocar o professor de uma aula e excluir uma aula da grade (telas desenhadas).
-- [ ] Mudar sala, dia ou horário de uma aula (sem tela desenhada). Afeta `F1-E05-U01`.
-- [ ] Histórico escolar em PDF (sem tela desenhada). Afeta `F1-E04-U04`.
-- [ ] Ajustar à mão a situação final do aluno (sem tela desenhada). Afeta `F1-E02-U03`.
-- [ ] Escolher se pendência financeira bloqueia a rematrícula (sem tela desenhada). Afeta `F1-E02-U02`.
+- [ ] Trocar o professor de uma aula e excluir uma aula da grade (telas desenhadas). *(etapa 5)*
+- [ ] Mudar sala, dia ou horário de uma aula (sem tela desenhada). Afeta `F1-E05-U01`. *(etapa 5)*
+- [ ] Histórico escolar em PDF (sem tela desenhada). Afeta `F1-E04-U04`. *(etapa 6)*
+- [ ] Ajustar à mão a situação final do aluno (sem tela desenhada). Afeta `F1-E02-U03`. *(etapa 6)*
+- [ ] Escolher se pendência financeira bloqueia a rematrícula (sem tela desenhada). Afeta `F1-E02-U02`. *(etapa 6)*
 
 #### Textos e telas do site atual
 
-- [ ] "school" e "group" aparecem em textos em português: `app/page.tsx:5`, tela de Escolas, Perfis de acesso e formulários de perfil.
-- [ ] "Perfil" e "Papel" são usados para a mesma coisa. Padronizar em "Perfil".
-- [ ] A ficha do aluno mostra o papel do responsável em inglês, e a rematrícula mostra a situação da matrícula em inglês.
-- [ ] A página de privacidade manda o responsável baixar os dados "na ficha do aluno", mas o botão dele fica em Meus filhos.
-- [ ] O financeiro mostra o ID do aluno no lugar do nome.
-- [ ] Erro ao baixar relatório abre um texto técnico no navegador.
-- [ ] Faltam páginas próprias de erro, de carregamento e de endereço não encontrado.
-- [ ] O cabeçalho repete o nome da escola no computador (`shared/ui/PortalShell.tsx`). Nas telas novas ele só aparece no celular.
+- [ ] "school" e "group" aparecem em textos em português: `app/page.tsx:5`, tela de Escolas, Perfis de acesso e formulários de perfil. *(etapas 3 e 7)*
+- [ ] "Perfil" e "Papel" são usados para a mesma coisa. Padronizar em "Perfil". *(etapa 7)*
+- [ ] A ficha do aluno mostra o papel do responsável em inglês, e a rematrícula mostra a situação da matrícula em inglês. *(etapas 4 e 6)*
+- [ ] A página de privacidade manda o responsável baixar os dados "na ficha do aluno", mas o botão dele fica em Meus filhos. *(etapa 7)*
+- [ ] O financeiro mostra o ID do aluno no lugar do nome. *(etapa 6)*
+- [ ] Erro ao baixar relatório abre um texto técnico no navegador. *(etapa 6)*
+- [ ] Faltam páginas próprias de erro, de carregamento e de endereço não encontrado. *(etapa 3)*
+- [ ] O cabeçalho repete o nome da escola no computador (`shared/ui/PortalShell.tsx`). Nas telas novas ele só aparece no celular. *(etapa 3)*
+- [ ] Data de nascimento aparece um dia antes (01/01/2015 vira 31/12/2014), por causa do fuso horário. *(etapa 4)*
+- [ ] Frequência aparece sem arredondar (`95.65217391304348 %`). *(etapa 5)*
