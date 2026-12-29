@@ -17,8 +17,8 @@ Backlog detalhado derivado de [ROADMAP.md](ROADMAP.md), com base em [Funcionalid
 ### Etapa 0 — Dados de teste
 
 - [x] Dados de demonstração para o ambiente local (`pnpm db:seed` no `diceduc-api`).
-- [ ] Testar os dados criados em janeiro e no início de fevereiro (virada do ano letivo).
-- [ ] Testar o registro da chamada do dia com esses dados.
+- [x] Testar os dados criados em janeiro e no início de fevereiro (virada do ano letivo).
+- [x] Testar o registro da chamada do dia com esses dados.
 
 ### Etapa 1 — Base visual
 
