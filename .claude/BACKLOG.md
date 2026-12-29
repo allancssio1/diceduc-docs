@@ -22,8 +22,8 @@ Backlog detalhado derivado de [ROADMAP.md](ROADMAP.md), com base em [Funcionalid
 
 ### Etapa 1 — Base visual
 
-- [ ] Cores (claro e escuro), fonte IBM Plex Sans e raios do Figma.
-- [ ] Cor da escola só em botões e foco; o menu lateral fica sempre no azul do DICEDUC.
+- [x] Cores (claro e escuro), fonte IBM Plex Sans e raios do Figma.
+- [x] Cor da escola só em botões e foco; o menu lateral fica sempre no azul do DICEDUC.
 
 ### Etapa 2 — Componentes
 
